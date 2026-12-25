@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anish Banerjee — AI/ML Engineer &amp; Software Developer</title>
+  <meta name="description" content="Portfolio of Anish Banerjee, B.Tech CSE (AI &amp; ML) undergraduate at Bengal College of Engineering and Technology, Durgapur (MAKAUT). Turning ideas into intelligent solutions.">
+  <meta name="keywords" content="Anish Banerjee, AI ML Engineer, Software Developer, BCET Durgapur, MAKAUT, CampusPulse AI, Packewise, Smart Attendance System">
+  <meta name="author" content="Anish Banerjee">
+  <meta name="theme-color" content="#080808">
+  <meta property="og:title" content="Anish Banerjee — Aspiring AI/ML Engineer &amp; Software Developer">
+  <meta property="og:description" content="Turning ideas into intelligent solutions. Explore AI/ML and software engineering projects by Anish Banerjee.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scroll-progress-bar"></span>
+  </div>
+
+  <!-- Refined Initial Loader -->
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="page-loader__inner">
+      <span class="page-loader__mark">AB</span>
+      <div class="page-loader__bar"><span id="loader-progress"></span></div>
+    </div>
+  </div>
+
+  <!-- Subtle Desktop Cursor Accent -->
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a href="#hero" class="brand-lockup">
+        <span class="brand-lockup__name">ANISH BANERJEE</span>
+        <span class="brand-lockup__role">AI &amp; ML &bull; CSE</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#process" class="nav-link" data-section="process">Process</a>
+        <a href="#github" class="nav-link" data-section="github">GitHub</a>
+        <a href="#terminal" class="nav-link" data-section="terminal">Terminal</a>
+        <a href="#achievements" class="nav-link" data-section="achievements">Achievements</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="availability-tag">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>OPEN TO INTERNSHIPS &amp; COLLABORATIONS</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav aria-label="Mobile Navigation">
+      <a href="#projects" class="mobile-link">01 &mdash; Selected Projects</a>
+      <a href="#about" class="mobile-link">02 &mdash; About Me</a>
+      <a href="#skills" class="mobile-link">03 &mdash; Education &amp; Skills</a>
+      <a href="#process" class="mobile-link">04 &mdash; Development Process</a>
+      <a href="#github" class="mobile-link">05 &mdash; GitHub Activity</a>
+      <a href="#terminal" class="mobile-link">06 &mdash; Developer Terminal</a>
+      <a href="#achievements" class="mobile-link">07 &mdash; Achievements</a>
+      <a href="#contact" class="mobile-link">08 &mdash; Contact</a>
+    </nav>
+    <div class="mobile-drawer__badge">OPEN TO INTERNSHIPS &amp; COLLABORATIONS</div>
+  </div>
+
+  <main>
+    <!-- =========================================================
+         PART 1, 2 & 3 — PINNED 3-LAYER HERO SCROLL SEQUENCE
+         Scrubs cleanly from Stage 1 -> Stage 4, then releases
+         completely before Selected Projects enters.
+         ========================================================= -->
+    <section class="hero-runway" id="hero" aria-label="Interactive Hero Introduction">
+      <div class="hero-pin" id="hero-pin">
+        <!-- LAYER 1: Giant Crimson DEVELOPER Typography BEHIND Portrait -->
+        <div class="hero-layer-bg" id="hero-layer-bg" aria-hidden="true">
+          <span class="hero-developer-word" id="hero-developer-word">DEVELOPER</span>
+        </div>
+
+        <!-- Subtle Red Rim Atmosphere Behind Portrait -->
+        <div class="hero-rim-glow" id="hero-rim-glow" aria-hidden="true"></div>
+
+        <!-- LAYER 2: Center Scroll-Controlled Portrait Canvas (Overlaps PORTFOLIO) -->
+        <div class="hero-layer-portrait" id="hero-layer-portrait" aria-hidden="true">
+          <canvas id="sequence-canvas"></canvas>
+        </div>
+
+        <!-- Edge & Bottom Contrast Scrim -->
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <!-- LAYER 3: Foreground Hero Content -->
+        <div class="hero-layer-content">
+          <div class="hero-top-tag hero-stagger" id="hero-top-tag">
+            <span class="interactive-badge">AN INTERACTIVE INTRODUCTION</span>
+            <span class="hero-availability-inline">OPEN TO INTERNSHIPS &amp; COLLABORATIONS</span>
+          </div>
+
+          <div class="hero-columns">
+            <!-- Left Content -->
+            <div class="hero-left" id="hero-left">
+              <p class="hero__greeting hero-stagger">Hello, I'm</p>
+              <h1 class="hero__name hero-stagger">
+                <span>ANISH</span>
+                <span>BANERJEE</span>
+              </h1>
+              <p class="hero__identity hero-stagger">
+                ASPIRING AI/ML ENGINEER &amp; SOFTWARE DEVELOPER
+              </p>
+              <h2 class="hero__headline hero-stagger">
+                TURNING IDEAS INTO INTELLIGENT SOLUTIONS.
+              </h2>
+              <p class="hero__bio hero-stagger">
+                I'm a Computer Science and Engineering student specializing in AI &amp; ML,
+                passionate about programming, intelligent technologies and building solutions that
+                solve real-world problems.
+              </p>
+
+              <div class="hero__actions hero-stagger">
+                <a href="#projects" class="btn btn--primary">
+                  <span>Explore My Work</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <button type="button" class="btn btn--outline" data-resume-action>
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Download Resume</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Center breathing space over portrait -->
+            <div class="hero-center-gap" aria-hidden="true"></div>
+
+            <!-- Right Supporting Details -->
+            <aside class="hero-right hero-stagger" id="hero-right">
+              <div class="hero-focus-box">
+                <span class="focus-star" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7L12 2Z" />
+                  </svg>
+                </span>
+                <p>Building intelligent systems, solving real-world problems, and transforming code into meaningful experiences.</p>
+              </div>
+
+              <div class="hero-edu-brief">
+                <div>
+                  <small>DEGREE</small>
+                  <span>B.Tech CSE (AI &amp; ML)</span>
+                </div>
+                <div>
+                  <small>INSTITUTION</small>
+                  <span>BCET, Durgapur &bull; MAKAUT</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Bottom Scroll Cue -->
+          <a href="#projects" class="scroll-cue" id="scroll-cue" aria-label="Scroll to explore interactive introduction and projects">
+            <span>SCROLL TO EXPLORE</span>
+            <svg class="scroll-cue__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 4v15m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTENT FLOW (Clean solid #080808 layer after hero unpins)
+         ========================================================= -->
+    <div class="content-flow">
+      <div class="page-shell">
+        <!-- =======================================================
+             PART 4 — SELECTED PROJECTS
+             ======================================================= -->
+        <section class="section-block reveal" id="projects" aria-labelledby="projects-heading">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">FEATURED ENGINEERING WORK</span>
+              <h2 class="section-title" id="projects-heading">SELECTED PROJECTS</h2>
+            </div>
+            <span class="section-count">CLICK ANY PROJECT FOR FULL CASE STUDY</span>
+          </div>
+
+          <div class="projects-layout">
+            <!-- Project 01: CampusPulse AI (Visually Dominant) -->
+            <article class="project-card project-card--featured" data-case-study="campuspulse">
+              <div class="project-preview">
+                <div class="ui-frame">
+                  <div class="ui-frame__top">
+                    <span class="ui-dot--red"></span>
+                    <span class="ui-frame__brand">CAMPUSPULSE AI &bull; CAMPUS COMPLAINT CONSOLE</span>
+                    <span class="ui-badge">FLAGSHIP BUILD</span>
+                  </div>
+
+                  <div class="ui-frame__grid">
+                    <div class="ui-metric">
+                      <small>AI UNDERSTANDING</small>
+                      <strong>Gemini Categorization</strong>
+                      <span>Classifies incoming campus complaints</span>
+                    </div>
+                    <div class="ui-metric">
+                      <small>TRIAGE ENGINE</small>
+                      <strong>Priority &amp; Urgency</strong>
+                      <span>Surfaces high-priority issues first</span>
+                    </div>
+                    <div class="ui-metric ui-metric--wide">
+                      <small>ROLE ARCHITECTURE &bull; FIREBASE SYNC</small>
+                      <div class="ui-flow-pills">
+                        <span>Student Submission</span>
+                        <span>&rarr;</span>
+                        <span>Admin Dashboard</span>
+                        <span>&rarr;</span>
+                        <span>Management Dashboard</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-top-row">
+                  <span class="project-num">01</span>
+                  <div>
+                    <span class="project-category">AI-POWERED CAMPUS MANAGEMENT PLATFORM</span>
+                    <h3 class="project-name">CampusPulse AI</h3>
+                  </div>
+                </div>
+
+                <p class="project-desc">
+                  An intelligent campus complaint management platform designed to simplify issue
+                  reporting, tracking and resolution using AI-assisted understanding and
+                  prioritization.
+                </p>
+
+                <div class="problem-solution">
+                  <div>
+                    <small>PROBLEM</small>
+                    <p>Campus issues are often unstructured, slow to route, and hard to prioritize manually.</p>
+                  </div>
+                  <div>
+                    <small>SOLUTION</small>
+                    <p>AI-assisted categorization, urgency detection, and role-based Firebase dashboards.</p>
+                  </div>
+                </div>
+
+                <ul class="project-features">
+                  <li>Student complaint submission</li>
+                  <li>AI-assisted complaint categorization</li>
+                  <li>Priority and urgency detection</li>
+                  <li>Admin dashboard</li>
+                  <li>Management dashboard</li>
+                  <li>Complaint status tracking</li>
+                  <li>Firebase integration</li>
+                </ul>
+
+                <div class="tech-list" aria-label="Technologies used in CampusPulse AI">
+                  <span>Google AI Studio</span>
+                  <span>Gemini</span>
+                  <span>Firebase</span>
+                  <span>Google Stitch</span>
+                  <span>Web Technologies</span>
+                </div>
+
+                <div class="project-links" data-project-actions="campuspulse">
+                  <button type="button" class="btn btn--sm btn--primary" data-open-case="campuspulse">
+                    <span>Read Case Study</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 02: Packewise -->
+            <article class="project-card" data-case-study="packewise">
+              <div class="project-preview">
+                <div class="ui-frame">
+                  <div class="ui-frame__top">
+                    <span class="ui-dot--red"></span>
+                    <span class="ui-frame__brand">PACKEWISE</span>
+                    <span class="ui-badge">HACKATHON</span>
+                  </div>
+                  <div class="ui-spec-box">
+                    <div class="ui-spec-row">
+                      <span>INPUT</span>
+                      <strong>Food Commodity</strong>
+                    </div>
+                    <div class="ui-spec-row">
+                      <span>ANALYSIS</span>
+                      <strong>Commodity Requirements</strong>
+                    </div>
+                    <div class="ui-spec-row">
+                      <span>OUTPUT</span>
+                      <strong>Packaging Recommendation</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-top-row">
+                  <span class="project-num">02</span>
+                  <div>
+                    <span class="project-category">AI-BASED FOOD PACKAGING RECOMMENDATION SYSTEM</span>
+                    <h3 class="project-name">Packewise</h3>
+                  </div>
+                </div>
+
+                <p class="project-desc">
+                  A hackathon project focused on recommending appropriate food packaging materials
+                  for different food commodities based on their requirements and properties.
+                </p>
+
+                <div class="problem-solution problem-solution--stacked">
+                  <div>
+                    <small>PROBLEM</small>
+                    <p>Selecting appropriate packaging materials across varied food commodities is error-prone.</p>
+                  </div>
+                  <div>
+                    <small>SOLUTION</small>
+                    <p>AI-assisted recommendation matching commodities with suitable packaging materials.</p>
+                  </div>
+                </div>
+
+                <div class="tech-list" aria-label="Technologies used in Packewise">
+                  <span>Hackathon Project</span>
+                  <span>AI Recommendation</span>
+                  <span>Web Technologies</span>
+                </div>
+
+                <div class="project-links" data-project-actions="packewise">
+                  <button type="button" class="btn btn--sm btn--primary" data-open-case="packewise">
+                    <span>Read Case Study</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 03: Smart Attendance System -->
+            <article class="project-card" data-case-study="attendance">
+              <div class="project-preview">
+                <div class="ui-frame">
+                  <div class="ui-frame__top">
+                    <span class="ui-dot--red"></span>
+                    <span class="ui-frame__brand">SMART ATTENDANCE SYSTEM</span>
+                    <span class="ui-badge">ACADEMIC</span>
+                  </div>
+                  <div class="ui-vision-box">
+                    <div class="reticle" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="ui-vision-meta">
+                      <strong>Face Recognition</strong>
+                      <span>Automated Attendance Tracking</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-top-row">
+                  <span class="project-num">03</span>
+                  <div>
+                    <span class="project-category">FACE RECOGNITION-BASED ATTENDANCE</span>
+                    <h3 class="project-name">Smart Attendance System</h3>
+                  </div>
+                </div>
+
+                <p class="project-desc">
+                  An academic project exploring automated attendance tracking using face
+                  recognition.
+                </p>
+
+                <div class="problem-solution problem-solution--stacked">
+                  <div>
+                    <small>PROBLEM</small>
+                    <p>Manual classroom roll calls consume instructional time and are tedious to record.</p>
+                  </div>
+                  <div>
+                    <small>SOLUTION</small>
+                    <p>Explores automated attendance tracking powered by face recognition.</p>
+                  </div>
+                </div>
+
+                <div class="tech-list" aria-label="Technologies used in Smart Attendance System">
+                  <span>Python</span>
+                  <span>Face Recognition</span>
+                  <span>Attendance Automation</span>
+                </div>
+
+                <div class="project-links" data-project-actions="attendance">
+                  <button type="button" class="btn btn--sm btn--primary" data-open-case="attendance">
+                    <span>Read Case Study</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             PART 9 — ABOUT ME
+             ======================================================= -->
+        <section class="section-block reveal" id="about" aria-labelledby="about-heading">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">WHO I AM</span>
+              <h2 class="section-title" id="about-heading">ABOUT ME</h2>
+            </div>
+            <span class="section-count">B.TECH UNDERGRADUATE</span>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-copy">
+              <p class="about-lead">
+                I'm Anish Banerjee, an undergraduate Computer Science and Engineering student
+                specializing in Artificial Intelligence and Machine Learning at Bengal College of
+                Engineering and Technology, Durgapur (MAKAUT).
+              </p>
+              <p>
+                My focus sits at the intersection of software engineering and AI—building strong
+                fundamentals in Python, C, and Data Structures &amp; Algorithms while turning ideas
+                into practical, real-world projects.
+              </p>
+              <p>
+                I approach engineering with a continuous learning mindset: build, test, refine, and
+                ship solutions that solve genuine problems.
+              </p>
+            </div>
+
+            <aside class="about-interests">
+              <h3 class="sub-heading">CORE FOCUS AREAS</h3>
+              <ul class="interest-list">
+                <li>Software Development</li>
+                <li>Artificial Intelligence &amp; Machine Learning</li>
+                <li>Data Structures &amp; Algorithms</li>
+                <li>Python &amp; C Programming</li>
+                <li>Problem Solving</li>
+                <li>Practical Real-World Applications</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             PART 8 — EDUCATION & TECHNICAL SKILLS
+             ======================================================= -->
+        <section class="edu-skills-grid reveal" id="skills" aria-label="Education and Technical Skills">
+          <div class="panel-card">
+            <span class="section-kicker">ACADEMIC BACKGROUND</span>
+            <h2 class="section-title">EDUCATION</h2>
+
+            <div class="edu-card">
+              <span class="edu-tag">UNDERGRADUATE ENGINEERING</span>
+              <h3 class="edu-degree">B.Tech CSE (AI &amp; ML)</h3>
+              <p class="edu-inst">Bengal College of Engineering and Technology, Durgapur</p>
+              <div class="edu-meta">
+                <div>
+                  <small>AFFILIATED UNIVERSITY</small>
+                  <span>Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal</span>
+                </div>
+                <div>
+                  <small>CURRENT STAGE</small>
+                  <span>Undergraduate Engineering Student</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <span class="section-kicker">TECHNICAL STACK</span>
+            <h2 class="section-title">SKILLS</h2>
+
+            <div class="skill-groups">
+              <div class="skill-group">
+                <h3>PROGRAMMING</h3>
+                <div class="skill-tags">
+                  <span>Python</span>
+                  <span>C</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h3>COMPUTER SCIENCE</h3>
+                <div class="skill-tags">
+                  <span>Data Structures and Algorithms</span>
+                  <span>Problem Solving</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h3>AI &amp; ML</h3>
+                <div class="skill-tags">
+                  <span>Artificial Intelligence</span>
+                  <span>Machine Learning Fundamentals</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h3>DEVELOPMENT</h3>
+                <div class="skill-tags">
+                  <span>Firebase</span>
+                  <span>Git</span>
+                  <span>GitHub</span>
+                  <span>HTML / CSS / JavaScript</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h3>TOOLS</h3>
+                <div class="skill-tags">
+                  <span>Google AI Studio</span>
+                  <span>Google Stitch</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             MY DEVELOPMENT PROCESS
+             ======================================================= -->
+        <section class="process-bento reveal" id="process" aria-labelledby="process-heading">
+          <div class="panel-card process-panel">
+            <span class="section-kicker">ENGINEERING WORKFLOW</span>
+            <h2 class="section-title" id="process-heading">MY DEVELOPMENT PROCESS</h2>
+
+            <ol class="timeline">
+              <li class="timeline-step">
+                <span class="timeline-num">01</span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="11" cy="11" r="6" />
+                    <path d="M20 20l-4.2-4.2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="timeline-content">
+                  <h3>DISCOVER</h3>
+                  <p>Understand the problem and identify the requirements.</p>
+                </div>
+              </li>
+
+              <li class="timeline-step">
+                <span class="timeline-num">02</span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <path d="M9 4v16M4 10h16" />
+                  </svg>
+                </span>
+                <div class="timeline-content">
+                  <h3>PLAN</h3>
+                  <p>Design the architecture, approach and solution.</p>
+                </div>
+              </li>
+
+              <li class="timeline-step">
+                <span class="timeline-num">03</span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 7l-3 10" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div class="timeline-content">
+                  <h3>DEVELOP</h3>
+                  <p>Write structured code and implement functionality.</p>
+                </div>
+              </li>
+
+              <li class="timeline-step">
+                <span class="timeline-num">04</span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div class="timeline-content">
+                  <h3>INNOVATE</h3>
+                  <p>Integrate intelligent features and improve the solution.</p>
+                </div>
+              </li>
+
+              <li class="timeline-step">
+                <span class="timeline-num">05</span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 3L10 14M21 3l-6 18-4-7-7-4 17-7z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div class="timeline-content">
+                  <h3>DEPLOY</h3>
+                  <p>Test, optimize and launch the final application.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="panel-card manifesto-card">
+            <div>
+              <span class="manifesto-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote class="manifesto-quote">
+                Building intelligent systems, solving real-world problems, and transforming code
+                into meaningful experiences.
+              </blockquote>
+              <div class="manifesto-sign">
+                <span>Anish Banerjee</span>
+                <i aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="manifesto-foot">
+              <span>CSE (AI &amp; ML) &bull; BCET DURGAPUR</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- =======================================================
+             PART 6 — GITHUB ACTIVITY
+             ======================================================= -->
+        <section class="section-block reveal" id="github" aria-labelledby="github-heading">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">OPEN SOURCE &amp; CODE</span>
+              <h2 class="section-title" id="github-heading">GITHUB ACTIVITY</h2>
+            </div>
+            <form class="github-lookup" id="github-lookup-form" aria-label="Load GitHub Profile">
+              <label for="github-username-input" class="sr-only">GitHub Username</label>
+              <input type="text" id="github-username-input" placeholder="Enter GitHub username..." autocomplete="off">
+              <button type="submit" class="btn btn--sm btn--outline">Load Profile</button>
+            </form>
+          </div>
+
+          <div id="github-content" class="github-content" aria-live="polite">
+            <!-- Populated cleanly by script.js based on PORTFOLIO_CONFIG.githubUsername -->
+          </div>
+        </section>
+
+        <!-- =======================================================
+             PART 7 — INTERACTIVE DEVELOPER TERMINAL
+             ======================================================= -->
+        <section class="section-block reveal" id="terminal" aria-labelledby="terminal-heading">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">INTERACTIVE CLI</span>
+              <h2 class="section-title" id="terminal-heading">DEVELOPER TERMINAL</h2>
+            </div>
+            <div class="terminal-quick-cmds" aria-label="Quick terminal commands">
+              <button type="button" data-term-cmd="help">help</button>
+              <button type="button" data-term-cmd="about">about</button>
+              <button type="button" data-term-cmd="projects">projects</button>
+              <button type="button" data-term-cmd="skills">skills</button>
+              <button type="button" data-term-cmd="education">education</button>
+              <button type="button" data-term-cmd="contact">contact</button>
+              <button type="button" data-term-cmd="clear">clear</button>
+            </div>
+          </div>
+
+          <div class="terminal-window" id="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="td-red"></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="terminal-title">anish@bcet-aiml:~ — portfolio-cli</span>
+            </div>
+            <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"></div>
+            <form class="terminal-input-row" id="terminal-form">
+              <label for="terminal-input" class="terminal-prompt">anish@portfolio:~$&nbsp;</label>
+              <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" placeholder="Type 'help' and press Enter...">
+            </form>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             PART 8 — ACHIEVEMENTS & LEARNING
+             ======================================================= -->
+        <section class="section-block reveal" id="achievements" aria-labelledby="achievements-heading">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">VERIFIED MILESTONES</span>
+              <h2 class="section-title" id="achievements-heading">ACHIEVEMENTS &amp; LEARNING</h2>
+            </div>
+            <span class="section-count">NO FABRICATED METRICS</span>
+          </div>
+
+          <div class="achievements-grid">
+            <article class="ach-card">
+              <span class="ach-tag">HACKATHON PARTICIPATION</span>
+              <h3>Packewise Hackathon Project</h3>
+              <p>
+                Built <strong>Packewise</strong>, an AI-based food packaging recommendation system
+                developed in a hackathon setting to match food commodities with suitable packaging
+                materials.
+              </p>
+            </article>
+
+            <article class="ach-card">
+              <span class="ach-tag">PROJECT DEVELOPMENT</span>
+              <h3>Applied Software &amp; AI Systems</h3>
+              <p>
+                Designed and built <strong>CampusPulse AI</strong> (Gemini, Google AI Studio,
+                Firebase, Google Stitch) and explored automated face-recognition attendance tracking
+                with <strong>Smart Attendance System</strong>.
+              </p>
+            </article>
+
+            <article class="ach-card">
+              <span class="ach-tag">TECHNICAL CERTIFICATES</span>
+              <h3>Verified Credentials</h3>
+              <p>
+                Section reserved strictly for verified technical certificates and course
+                completions as earned.
+              </p>
+              <span class="ach-note">Configure verified certificates in PORTFOLIO_CONFIG</span>
+            </article>
+
+            <article class="ach-card">
+              <span class="ach-tag">LEARNING MILESTONES</span>
+              <h3>Core CS &amp; AI/ML Journey</h3>
+              <p>
+                Continuously building depth in Python, C, Data Structures &amp; Algorithms, Machine
+                Learning fundamentals, and full-stack tooling alongside B.Tech studies at BCET
+                (MAKAUT).
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             PART 9 — CONTACT SECTION (WITH FUNCTIONAL FORM)
+             ======================================================= -->
+        <footer class="contact-section reveal" id="contact" aria-labelledby="contact-heading">
+          <div class="contact-left">
+            <span class="section-kicker">INTERNSHIPS &amp; COLLABORATIONS</span>
+            <h2 class="contact-heading" id="contact-heading">
+              LET'S BUILD SOMETHING EXTRAORDINARY.
+            </h2>
+            <p class="contact-copy">
+              Have an interesting idea, collaboration opportunity or internship opening? I'd love
+              to connect and build something meaningful.
+            </p>
+
+            <div class="contact-meta-list" id="contact-meta-list">
+              <!-- Populated cleanly from PORTFOLIO_CONFIG so no dead links exist -->
+            </div>
+
+            <div class="contact-cta-row">
+              <button type="button" class="btn btn--outline" data-resume-action>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Download Resume</span>
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <h3 class="sub-heading">SEND A MESSAGE</h3>
+
+            <div class="form-row">
+              <label for="cf-name">Your Name</label>
+              <input type="text" id="cf-name" name="name" required placeholder="e.g. Priya Sharma">
+            </div>
+
+            <div class="form-row">
+              <label for="cf-email">Your Email</label>
+              <input type="email" id="cf-email" name="email" required placeholder="you@company.com">
+            </div>
+
+            <div class="form-row">
+              <label for="cf-topic">Inquiry Type</label>
+              <select id="cf-topic" name="topic">
+                <option value="Internship Opportunity">Internship Opportunity</option>
+                <option value="Project Collaboration">Project Collaboration</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="4" required placeholder="Share details about the opportunity or idea..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary" id="cf-submit">
+              <span>Send Message</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="footer-bottom">
+            <span>&copy; <span id="current-year">2026</span> Anish Banerjee &bull; B.Tech CSE (AI &amp; ML), BCET Durgapur (MAKAUT).</span>
+            <a href="#hero">Back to Top &uarr;</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PART 5 — INTERACTIVE PROJECT CASE STUDY MODAL
+       ========================================================= -->
+  <div class="case-modal" id="case-modal" hidden>
+    <div class="case-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+      <div class="case-modal__header">
+        <div>
+          <span class="section-kicker" id="cm-category"></span>
+          <h3 class="case-modal__title" id="cm-title"></h3>
+        </div>
+        <button type="button" class="case-modal__close" id="cm-close" aria-label="Close case study">&times;</button>
+      </div>
+      <div class="case-modal__body" id="cm-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
