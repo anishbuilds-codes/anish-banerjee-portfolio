@@ -91,15 +91,20 @@
       <div class="hero-pin" id="hero-pin">
         <!-- LAYER 1: Giant Crimson DEVELOPER Typography BEHIND Portrait -->
         <div class="hero-layer-bg" id="hero-layer-bg" aria-hidden="true">
-          <span class="hero-developer-word" id="hero-developer-word">DEVELOPER</span>
+          <span class="hero-developer-word" id="hero-developer-word"><span class="dev-solid">DEV</span><span class="dev-mid">ELO</span><span class="dev-solid">PER</span></span>
         </div>
 
         <!-- Subtle Red Rim Atmosphere Behind Portrait -->
         <div class="hero-rim-glow" id="hero-rim-glow" aria-hidden="true"></div>
 
-        <!-- LAYER 2: Center Scroll-Controlled Portrait Canvas (Overlaps PORTFOLIO) -->
+        <!-- LAYER 2: Center Scroll-Controlled Portrait Canvas -->
         <div class="hero-layer-portrait" id="hero-layer-portrait" aria-hidden="true">
           <canvas id="sequence-canvas"></canvas>
+        </div>
+
+        <!-- Synchronized translucent ELO pass so middle letters remain readable over portrait -->
+        <div class="hero-layer-elo" aria-hidden="true">
+          <span class="hero-developer-word hero-developer-word--elo"><span class="dev-ghost">DEV</span><span class="dev-mid-visible">ELO</span><span class="dev-ghost">PER</span></span>
         </div>
 
         <!-- Edge & Bottom Contrast Scrim -->

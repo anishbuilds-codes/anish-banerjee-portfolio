@@ -39,7 +39,7 @@
   ).matches;
 
   const heroRunway = document.getElementById("hero");
-  const heroDeveloperWord = document.getElementById("hero-developer-word");
+  const heroPin = document.getElementById("hero-pin");
   const scrollCue = document.getElementById("scroll-cue");
 
   const canvas = document.getElementById("sequence-canvas");
@@ -148,19 +148,21 @@
 
   function getPortraitRect(img) {
     const imgAspect = img.naturalWidth / img.naturalHeight;
-    const targetHeightRatio = viewportWidth >= 960 ? 0.86 : 0.82;
-    const maxHeight = viewportHeight * targetHeightRatio;
+    const viewAspect = viewportWidth / viewportHeight;
 
-    let drawHeight = maxHeight;
-    let drawWidth = drawHeight * imgAspect;
+    let drawWidth;
+    let drawHeight;
 
-    if (drawWidth > viewportWidth) {
+    if (viewAspect > imgAspect) {
+      drawHeight = viewportHeight;
+      drawWidth = drawHeight * imgAspect;
+    } else {
       drawWidth = viewportWidth;
       drawHeight = drawWidth / imgAspect;
     }
 
     const x = (viewportWidth - drawWidth) * 0.5;
-    const y = viewportHeight - drawHeight;
+    const y = (viewportHeight - drawHeight) * 0.5;
     return { x, y, width: drawWidth, height: drawHeight };
   }
 
@@ -168,11 +170,11 @@
     ctx.save();
     ctx.globalCompositeOperation = "destination-in";
 
-    // Horizontal edge feathering so DEVELOPER remains crisp around the portrait silhouette
+    // Horizontal edge feathering across full rect width so DEV / PER shine cleanly around edges
     const hGrad = ctx.createLinearGradient(rect.x, 0, rect.x + rect.width, 0);
     hGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
-    hGrad.addColorStop(0.13, "rgba(0, 0, 0, 1)");
-    hGrad.addColorStop(0.87, "rgba(0, 0, 0, 1)");
+    hGrad.addColorStop(0.11, "rgba(0, 0, 0, 1)");
+    hGrad.addColorStop(0.89, "rgba(0, 0, 0, 1)");
     hGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = hGrad;
     ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
@@ -238,9 +240,9 @@
       scrollCue.style.pointerEvents = cueFade < 0.15 ? "none" : "auto";
     }
 
-    // Subtle parallax drift on background DEVELOPER typography without clipping letters
-    if (heroDeveloperWord) {
-      heroDeveloperWord.style.setProperty("--parallax-y", `${-p * 26}px`);
+    // Synced parallax drift on both background DEVELOPER and translucent ELO pass
+    if (heroPin) {
+      heroPin.style.setProperty("--dev-y", `${-6 - p * 12}%`);
     }
   }
 

@@ -368,39 +368,52 @@ button {
 }
 
 /* LAYER 1: Giant Crimson DEVELOPER BEHIND Portrait */
-.hero-layer-bg {
+.hero-layer-bg,
+.hero-layer-elo {
   position: absolute;
   inset: 0;
   z-index: 1;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding: 11vh 2vw 0;
+  padding: 0 2vw;
   pointer-events: none;
   overflow: hidden;
+}
+
+.hero-layer-elo {
+  z-index: 2;
 }
 
 .hero-developer-word {
   display: block;
   max-width: 100%;
   font-family: var(--font-display);
-  font-size: clamp(48px, 16.2vw, 240px);
-  line-height: 0.86;
-  letter-spacing: clamp(0.02em, 0.4vw, 0.05em);
+  font-size: clamp(64px, 20.5vw, 300px);
+  line-height: 0.82;
+  letter-spacing: 0.025em;
   white-space: nowrap;
   user-select: none;
   text-align: center;
-  transform: translate3d(0, var(--parallax-y, 0px), 0);
-  background: linear-gradient(
-    180deg,
-    #e50920 0%,
-    #bc081b 66%,
-    #860512 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  transform: translate3d(0, var(--dev-y, -6%), 0);
   will-change: transform;
+}
+
+.dev-solid {
+  color: #dc0a1f;
+}
+
+.dev-mid {
+  visibility: hidden;
+}
+
+.dev-ghost {
+  visibility: hidden;
+}
+
+.dev-mid-visible {
+  color: #e50920;
+  opacity: 0.38;
 }
 
 /* Subtle crimson rim light aura behind portrait */
@@ -2094,12 +2107,8 @@ button {
     height: 220vh;
   }
 
-  .hero-layer-bg {
-    padding-top: 16vh;
-  }
-
   .hero-developer-word {
-    font-size: clamp(44px, 16vw, 150px);
+    font-size: clamp(56px, 18vw, 175px);
   }
 
   .hero-columns {
@@ -2171,12 +2180,8 @@ button {
     height: 185vh;
   }
 
-  .hero-layer-bg {
-    padding-top: 19vh;
-  }
-
   .hero-developer-word {
-    font-size: clamp(42px, 16vw, 96px);
+    font-size: clamp(46px, 16.8vw, 100px);
   }
 
   .hero__name {
