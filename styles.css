@@ -34,6 +34,10 @@ html {
   scroll-padding-top: 84px;
 }
 
+#hero {
+  scroll-margin-top: 0;
+}
+
 body {
   background-color: var(--bg-deep);
   color: var(--text-primary);
@@ -564,7 +568,15 @@ button {
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
+}
+
+.contact-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
 }
 
 .hero-center-gap {
@@ -715,6 +727,39 @@ button {
 .btn-icon {
   width: 15px;
   height: 15px;
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.btn--resume:hover .btn-icon {
+  transform: translateY(2px);
+}
+
+.btn--resume:active,
+.btn--resume.is-downloading {
+  transform: scale(0.98);
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+.resume-preview-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  align-self: center;
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.resume-preview-link:hover {
+  color: var(--text-primary);
+  border-color: var(--red);
+  transform: translateY(-1px);
 }
 
 /* =========================================================

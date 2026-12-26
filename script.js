@@ -512,8 +512,8 @@
       const previewHtml = cfg.screenshot
         ? `<img src="${escapeHtml(cfg.screenshot)}" alt="${escapeHtml(data.title)} screenshot" style="width:100%;border:1px solid rgba(255,255,255,0.12);">`
         : previewSource
-        ? previewSource.innerHTML
-        : "";
+          ? previewSource.innerHTML
+          : "";
 
       const linksHtml = [];
       if (cfg.github) {
@@ -678,8 +678,8 @@
         const reposHtml = Array.isArray(repos) && repos.length
           ? `<div class="github-repos-grid">
               ${repos
-                .map(
-                  (repo) => `
+            .map(
+              (repo) => `
                   <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="repo-card">
                     <h4>${escapeHtml(repo.name)}</h4>
                     <p>${escapeHtml(repo.description || "No repository description provided.")}</p>
@@ -689,8 +689,8 @@
                     </div>
                   </a>
                 `
-                )
-                .join("")}
+            )
+            .join("")}
             </div>`
           : `<div class="github-empty-state"><p>No public repositories returned for this account.</p></div>`;
 
@@ -791,9 +791,8 @@
       skills: () => [
         "Programming : Python, C",
         "CS Core     : Data Structures & Algorithms, Problem Solving",
-        "AI & ML     : Artificial Intelligence, Machine Learning Fundamentals",
-        "Development : Firebase, Git, GitHub, Web Technologies",
-        "Tools       : Google AI Studio, Google Stitch",
+        "AI & Data   : AI/ML, SQL, Pandas, NumPy, Data Analysis, Statistics",
+        "Tools       : Git, GitHub, Firebase, Google AI Studio, VS Code, Jupyter Notebook",
       ],
       education: () => [
         "Degree     : B.Tech in Computer Science & Engineering (AI & ML)",
@@ -879,6 +878,8 @@
       .map((link) => document.getElementById(link.getAttribute("data-section")))
       .filter(Boolean);
 
+    let activeId = null;
+
     function moveIndicator(activeLink) {
       if (!indicator || !nav || !activeLink) {
         if (indicator) {
@@ -894,6 +895,10 @@
     }
 
     function setActiveSection(id) {
+      if (id === activeId) {
+        return;
+      }
+      activeId = id;
       let matched = null;
       navLinks.forEach((link) => {
         const isMatch = link.getAttribute("data-section") === id;
@@ -905,26 +910,51 @@
       moveIndicator(matched);
     }
 
-    if ("IntersectionObserver" in window && sections.length) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(entry.target.id);
-            }
-          });
-        },
-        { rootMargin: "-35% 0px -50% 0px", threshold: 0.01 }
-      );
-      sections.forEach((sec) => observer.observe(sec));
+    function updateActiveSectionFromScroll() {
+      if (!sections.length) {
+        return;
+      }
+      const scrollY = window.scrollY || window.pageYOffset;
+      const nearBottom =
+        scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+
+      if (nearBottom) {
+        setActiveSection(sections[sections.length - 1].id);
+        return;
+      }
+
+      const threshold = Math.min(220, window.innerHeight * 0.32);
+      let currentId = sections[0].id;
+      for (let i = 0; i < sections.length; i++) {
+        const rect = sections[i].getBoundingClientRect();
+        if (rect.top <= threshold) {
+          currentId = sections[i].id;
+        } else {
+          break;
+        }
+      }
+      setActiveSection(currentId);
     }
 
+    window.addEventListener("scroll", updateActiveSectionFromScroll, { passive: true });
     window.addEventListener("resize", () => {
+      updateActiveSectionFromScroll();
       const active = document.querySelector(".nav-link.is-active");
       if (active) {
         moveIndicator(active);
       }
     });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        const active = document.querySelector(".nav-link.is-active");
+        if (active) {
+          moveIndicator(active);
+        }
+      });
+    }
+
+    updateActiveSectionFromScroll();
 
     const menuToggle = document.getElementById("menu-toggle");
     const mobileDrawer = document.getElementById("mobile-drawer");
@@ -1017,22 +1047,14 @@
     }
 
     document.querySelectorAll("[data-resume-action]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        try {
-          const res = await fetch(PORTFOLIO_CONFIG.resumePath, { method: "HEAD" });
-          if (res.ok) {
-            const link = document.createElement("a");
-            link.href = PORTFOLIO_CONFIG.resumePath;
-            link.download = "Anish_Banerjee_Resume.pdf";
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            return;
-          }
-        } catch (_) {
-          // Falls through to clear toast feedback
-        }
-        showToast("Resume PDF not uploaded yet. Add assets/Anish_Banerjee_Resume.pdf to enable download.");
+      btn.setAttribute("href", PORTFOLIO_CONFIG.resumePath);
+      btn.setAttribute("download", "Anish_Banerjee_Resume.pdf");
+      btn.addEventListener("click", () => {
+        btn.classList.add("is-downloading");
+        showToast("Downloading Anish_Banerjee_Resume.pdf...");
+        window.setTimeout(() => {
+          btn.classList.remove("is-downloading");
+        }, 900);
       });
     });
 
@@ -1170,7 +1192,7 @@
 
         const formatted = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\nMessage: ${message}`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(formatted).catch(() => {});
+          navigator.clipboard.writeText(formatted).catch(() => { });
         }
         statusEl.style.color = "var(--text-secondary)";
         statusEl.textContent =

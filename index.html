@@ -44,13 +44,13 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
-        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#hero" class="nav-link is-active" data-section="hero">Home</a>
         <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
         <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#achievements" class="nav-link" data-section="achievements">Achievements</a>
         <a href="#process" class="nav-link" data-section="process">Process</a>
         <a href="#github" class="nav-link" data-section="github">GitHub</a>
-        <a href="#terminal" class="nav-link" data-section="terminal">Terminal</a>
-        <a href="#achievements" class="nav-link" data-section="achievements">Achievements</a>
         <a href="#contact" class="nav-link" data-section="contact">Contact</a>
       </nav>
 
@@ -69,13 +69,13 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" hidden>
     <nav aria-label="Mobile Navigation">
-      <a href="#projects" class="mobile-link">01 &mdash; Selected Projects</a>
+      <a href="#hero" class="mobile-link">01 &mdash; Home</a>
       <a href="#about" class="mobile-link">02 &mdash; About Me</a>
-      <a href="#skills" class="mobile-link">03 &mdash; Education &amp; Skills</a>
-      <a href="#process" class="mobile-link">04 &mdash; Development Process</a>
-      <a href="#github" class="mobile-link">05 &mdash; GitHub Activity</a>
-      <a href="#terminal" class="mobile-link">06 &mdash; Developer Terminal</a>
-      <a href="#achievements" class="mobile-link">07 &mdash; Achievements</a>
+      <a href="#projects" class="mobile-link">03 &mdash; Projects</a>
+      <a href="#skills" class="mobile-link">04 &mdash; Skills &amp; Technologies</a>
+      <a href="#achievements" class="mobile-link">05 &mdash; Achievements</a>
+      <a href="#process" class="mobile-link">06 &mdash; Work Process</a>
+      <a href="#github" class="mobile-link">07 &mdash; GitHub &amp; Terminal</a>
       <a href="#contact" class="mobile-link">08 &mdash; Contact</a>
     </nav>
     <div class="mobile-drawer__badge">OPEN TO INTERNSHIPS &amp; COLLABORATIONS</div>
@@ -142,12 +142,16 @@
                   <span>Explore My Work</span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>
-                <button type="button" class="btn btn--outline" data-resume-action>
+                <a href="assets/Anish_Banerjee_Resume.pdf" download="Anish_Banerjee_Resume.pdf" class="btn btn--outline btn--resume" data-resume-action aria-label="Download Anish Banerjee Resume PDF">
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                   <span>Download Resume</span>
-                </button>
+                </a>
+                <a href="assets/Anish_Banerjee_Resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-preview-link" aria-label="Preview resume PDF in a new tab">
+                  <span>View Resume</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
               </div>
             </div>
 
@@ -174,7 +178,7 @@
           </div>
 
           <!-- Bottom Scroll Cue -->
-          <a href="#projects" class="scroll-cue" id="scroll-cue" aria-label="Scroll to explore interactive introduction and projects">
+          <a href="#about" class="scroll-cue" id="scroll-cue" aria-label="Scroll to explore interactive introduction and about section">
             <span>SCROLL TO EXPLORE</span>
             <svg class="scroll-cue__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M12 4v15m0 0l-5-5m5 5l5-5" stroke-linecap="round" stroke-linejoin="round" />
@@ -190,7 +194,50 @@
     <div class="content-flow">
       <div class="page-shell">
         <!-- =======================================================
-             PART 4 — SELECTED PROJECTS
+             2. ABOUT ME
+             ======================================================= -->
+        <section class="section-block reveal" id="about" aria-labelledby="about-heading">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">WHO I AM</span>
+              <h2 class="section-title" id="about-heading">ABOUT ME</h2>
+            </div>
+            <span class="section-count">B.TECH UNDERGRADUATE</span>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-copy">
+              <p class="about-lead">
+                I'm Anish Banerjee, a B.Tech Computer Science and Engineering (AI &amp; ML) student
+                at Bengal College of Engineering and Technology, Durgapur under MAKAUT University.
+              </p>
+              <p>
+                I'm passionate about software development, Artificial Intelligence &amp; Machine
+                Learning, and algorithmic problem-solving—strengthening core fundamentals in Python,
+                C, and Data Structures &amp; Algorithms.
+              </p>
+              <p>
+                I enjoy turning technical concepts into practical, real-world technology solutions
+                through hands-on engineering, hackathons, and continuous learning.
+              </p>
+            </div>
+
+            <aside class="about-interests">
+              <h3 class="sub-heading">CORE FOCUS AREAS</h3>
+              <ul class="interest-list">
+                <li>Software Development</li>
+                <li>Artificial Intelligence &amp; Machine Learning</li>
+                <li>Data Structures &amp; Algorithms</li>
+                <li>Python &amp; C Programming</li>
+                <li>Problem Solving</li>
+                <li>Practical Technology Solutions</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             3. PROJECTS
              ======================================================= -->
         <section class="section-block reveal" id="projects" aria-labelledby="projects-heading">
           <div class="section-head">
@@ -326,8 +373,9 @@
                 </div>
 
                 <p class="project-desc">
-                  A hackathon project focused on recommending appropriate food packaging materials
-                  for different food commodities based on their requirements and properties.
+                  An AI-based intelligent food packaging material recommendation system developed
+                  for a hackathon to recommend suitable packaging materials for different food
+                  commodities.
                 </p>
 
                 <div class="problem-solution problem-solution--stacked">
@@ -420,51 +468,7 @@
         </section>
 
         <!-- =======================================================
-             PART 9 — ABOUT ME
-             ======================================================= -->
-        <section class="section-block reveal" id="about" aria-labelledby="about-heading">
-          <div class="section-head">
-            <div>
-              <span class="section-kicker">WHO I AM</span>
-              <h2 class="section-title" id="about-heading">ABOUT ME</h2>
-            </div>
-            <span class="section-count">B.TECH UNDERGRADUATE</span>
-          </div>
-
-          <div class="about-grid">
-            <div class="about-copy">
-              <p class="about-lead">
-                I'm Anish Banerjee, an undergraduate Computer Science and Engineering student
-                specializing in Artificial Intelligence and Machine Learning at Bengal College of
-                Engineering and Technology, Durgapur (MAKAUT).
-              </p>
-              <p>
-                My focus sits at the intersection of software engineering and AI—building strong
-                fundamentals in Python, C, and Data Structures &amp; Algorithms while turning ideas
-                into practical, real-world projects.
-              </p>
-              <p>
-                I approach engineering with a continuous learning mindset: build, test, refine, and
-                ship solutions that solve genuine problems.
-              </p>
-            </div>
-
-            <aside class="about-interests">
-              <h3 class="sub-heading">CORE FOCUS AREAS</h3>
-              <ul class="interest-list">
-                <li>Software Development</li>
-                <li>Artificial Intelligence &amp; Machine Learning</li>
-                <li>Data Structures &amp; Algorithms</li>
-                <li>Python &amp; C Programming</li>
-                <li>Problem Solving</li>
-                <li>Practical Real-World Applications</li>
-              </ul>
-            </aside>
-          </div>
-        </section>
-
-        <!-- =======================================================
-             PART 8 — EDUCATION & TECHNICAL SKILLS
+             4. SKILLS & TECHNOLOGIES (+ EDUCATION)
              ======================================================= -->
         <section class="edu-skills-grid reveal" id="skills" aria-label="Education and Technical Skills">
           <div class="panel-card">
@@ -490,7 +494,7 @@
 
           <div class="panel-card">
             <span class="section-kicker">TECHNICAL STACK</span>
-            <h2 class="section-title">SKILLS</h2>
+            <h2 class="section-title">SKILLS &amp; TECHNOLOGIES</h2>
 
             <div class="skill-groups">
               <div class="skill-group">
@@ -504,34 +508,32 @@
               <div class="skill-group">
                 <h3>COMPUTER SCIENCE</h3>
                 <div class="skill-tags">
-                  <span>Data Structures and Algorithms</span>
+                  <span>Data Structures &amp; Algorithms</span>
                   <span>Problem Solving</span>
                 </div>
               </div>
 
               <div class="skill-group">
-                <h3>AI &amp; ML</h3>
+                <h3>AI &amp; DATA</h3>
                 <div class="skill-tags">
-                  <span>Artificial Intelligence</span>
-                  <span>Machine Learning Fundamentals</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <h3>DEVELOPMENT</h3>
-                <div class="skill-tags">
-                  <span>Firebase</span>
-                  <span>Git</span>
-                  <span>GitHub</span>
-                  <span>HTML / CSS / JavaScript</span>
+                  <span>AI/ML</span>
+                  <span>SQL</span>
+                  <span>Pandas</span>
+                  <span>NumPy</span>
+                  <span>Data Analysis</span>
+                  <span>Statistics</span>
                 </div>
               </div>
 
               <div class="skill-group">
                 <h3>TOOLS</h3>
                 <div class="skill-tags">
+                  <span>Git</span>
+                  <span>GitHub</span>
+                  <span>Firebase</span>
                   <span>Google AI Studio</span>
-                  <span>Google Stitch</span>
+                  <span>VS Code</span>
+                  <span>Jupyter Notebook</span>
                 </div>
               </div>
             </div>
@@ -539,12 +541,67 @@
         </section>
 
         <!-- =======================================================
-             MY DEVELOPMENT PROCESS
+             5. ACHIEVEMENTS
+             ======================================================= -->
+        <section class="section-block reveal" id="achievements" aria-labelledby="achievements-heading">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">VERIFIED MILESTONES</span>
+              <h2 class="section-title" id="achievements-heading">ACHIEVEMENTS</h2>
+            </div>
+            <span class="section-count">GENUINE ACCOMPLISHMENTS</span>
+          </div>
+
+          <div class="achievements-grid">
+            <article class="ach-card">
+              <span class="ach-tag">HACKATHON PARTICIPATION</span>
+              <h3>Packewise Hackathon Project</h3>
+              <p>
+                Participated in a hackathon and developed <strong>Packewise</strong>, an AI-based
+                intelligent food packaging material recommendation system for different food
+                commodities.
+              </p>
+            </article>
+
+            <article class="ach-card">
+              <span class="ach-tag">CAMPUSPULSE AI &amp; SIH-RELATED WORK</span>
+              <h3>CampusPulse AI Development</h3>
+              <p>
+                Designed and built <strong>CampusPulse AI</strong>, an AI-powered campus complaint
+                management platform with Gemini categorization, urgency detection, and Firebase
+                dashboards, alongside SIH-oriented problem exploration.
+              </p>
+            </article>
+
+            <article class="ach-card">
+              <span class="ach-tag">CERTIFICATIONS &amp; VIRTUAL INTERNSHIPS</span>
+              <h3>Verified Credentials</h3>
+              <p>
+                Dedicated space for verified technical certifications and virtual internship
+                completions as earned.
+              </p>
+              <span class="ach-note">Configure verified certificates in PORTFOLIO_CONFIG</span>
+            </article>
+
+            <article class="ach-card">
+              <span class="ach-tag">ACADEMIC ACCOMPLISHMENTS</span>
+              <h3>B.Tech CSE (AI &amp; ML) &amp; Applied Builds</h3>
+              <p>
+                Pursuing B.Tech in Computer Science &amp; Engineering (AI &amp; ML) at BCET,
+                Durgapur (MAKAUT), building projects across AI/ML, Python, C, DSA, and data
+                analysis.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             6. WORK PROCESS
              ======================================================= -->
         <section class="process-bento reveal" id="process" aria-labelledby="process-heading">
           <div class="panel-card process-panel">
             <span class="section-kicker">ENGINEERING WORKFLOW</span>
-            <h2 class="section-title" id="process-heading">MY DEVELOPMENT PROCESS</h2>
+            <h2 class="section-title" id="process-heading">WORK PROCESS</h2>
 
             <ol class="timeline">
               <li class="timeline-step">
@@ -557,7 +614,7 @@
                 </span>
                 <div class="timeline-content">
                   <h3>DISCOVER</h3>
-                  <p>Understand the problem and identify the requirements.</p>
+                  <p>Understand the problem, user pain points, and core requirements.</p>
                 </div>
               </li>
 
@@ -571,7 +628,7 @@
                 </span>
                 <div class="timeline-content">
                   <h3>PLAN</h3>
-                  <p>Design the architecture, approach and solution.</p>
+                  <p>Design the architecture, data flow, and technical approach.</p>
                 </div>
               </li>
 
@@ -583,8 +640,8 @@
                   </svg>
                 </span>
                 <div class="timeline-content">
-                  <h3>DEVELOP</h3>
-                  <p>Write structured code and implement functionality.</p>
+                  <h3>BUILD</h3>
+                  <p>Write structured code and integrate AI/ML and application features.</p>
                 </div>
               </li>
 
@@ -592,12 +649,13 @@
                 <span class="timeline-num">04</span>
                 <span class="timeline-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" stroke-linejoin="round" />
+                    <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="12" cy="12" r="9" />
                   </svg>
                 </span>
                 <div class="timeline-content">
-                  <h3>INNOVATE</h3>
-                  <p>Integrate intelligent features and improve the solution.</p>
+                  <h3>TEST</h3>
+                  <p>Validate edge cases, functionality, responsiveness, and performance.</p>
                 </div>
               </li>
 
@@ -609,8 +667,8 @@
                   </svg>
                 </span>
                 <div class="timeline-content">
-                  <h3>DEPLOY</h3>
-                  <p>Test, optimize and launch the final application.</p>
+                  <h3>IMPROVE</h3>
+                  <p>Refine based on feedback, iterate on UX, and ship cleaner solutions.</p>
                 </div>
               </li>
             </ol>
@@ -635,7 +693,7 @@
         </section>
 
         <!-- =======================================================
-             PART 6 — GITHUB ACTIVITY
+             7. GITHUB / TERMINAL
              ======================================================= -->
         <section class="section-block reveal" id="github" aria-labelledby="github-heading">
           <div class="section-head">
@@ -655,9 +713,6 @@
           </div>
         </section>
 
-        <!-- =======================================================
-             PART 7 — INTERACTIVE DEVELOPER TERMINAL
-             ======================================================= -->
         <section class="section-block reveal" id="terminal" aria-labelledby="terminal-heading">
           <div class="section-head">
             <div>
@@ -693,61 +748,6 @@
         </section>
 
         <!-- =======================================================
-             PART 8 — ACHIEVEMENTS & LEARNING
-             ======================================================= -->
-        <section class="section-block reveal" id="achievements" aria-labelledby="achievements-heading">
-          <div class="section-head">
-            <div>
-              <span class="section-kicker">VERIFIED MILESTONES</span>
-              <h2 class="section-title" id="achievements-heading">ACHIEVEMENTS &amp; LEARNING</h2>
-            </div>
-            <span class="section-count">NO FABRICATED METRICS</span>
-          </div>
-
-          <div class="achievements-grid">
-            <article class="ach-card">
-              <span class="ach-tag">HACKATHON PARTICIPATION</span>
-              <h3>Packewise Hackathon Project</h3>
-              <p>
-                Built <strong>Packewise</strong>, an AI-based food packaging recommendation system
-                developed in a hackathon setting to match food commodities with suitable packaging
-                materials.
-              </p>
-            </article>
-
-            <article class="ach-card">
-              <span class="ach-tag">PROJECT DEVELOPMENT</span>
-              <h3>Applied Software &amp; AI Systems</h3>
-              <p>
-                Designed and built <strong>CampusPulse AI</strong> (Gemini, Google AI Studio,
-                Firebase, Google Stitch) and explored automated face-recognition attendance tracking
-                with <strong>Smart Attendance System</strong>.
-              </p>
-            </article>
-
-            <article class="ach-card">
-              <span class="ach-tag">TECHNICAL CERTIFICATES</span>
-              <h3>Verified Credentials</h3>
-              <p>
-                Section reserved strictly for verified technical certificates and course
-                completions as earned.
-              </p>
-              <span class="ach-note">Configure verified certificates in PORTFOLIO_CONFIG</span>
-            </article>
-
-            <article class="ach-card">
-              <span class="ach-tag">LEARNING MILESTONES</span>
-              <h3>Core CS &amp; AI/ML Journey</h3>
-              <p>
-                Continuously building depth in Python, C, Data Structures &amp; Algorithms, Machine
-                Learning fundamentals, and full-stack tooling alongside B.Tech studies at BCET
-                (MAKAUT).
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <!-- =======================================================
              PART 9 — CONTACT SECTION (WITH FUNCTIONAL FORM)
              ======================================================= -->
         <footer class="contact-section reveal" id="contact" aria-labelledby="contact-heading">
@@ -766,12 +766,16 @@
             </div>
 
             <div class="contact-cta-row">
-              <button type="button" class="btn btn--outline" data-resume-action>
+              <a href="assets/Anish_Banerjee_Resume.pdf" download="Anish_Banerjee_Resume.pdf" class="btn btn--outline btn--resume" data-resume-action aria-label="Download Anish Banerjee Resume PDF">
                 <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <span>Download Resume</span>
-              </button>
+              </a>
+              <a href="assets/Anish_Banerjee_Resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-preview-link" aria-label="Preview resume PDF in a new tab">
+                <span>View Resume</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
             </div>
           </div>
 
